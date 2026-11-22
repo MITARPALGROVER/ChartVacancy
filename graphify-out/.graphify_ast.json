@@ -1,0 +1,468 @@
+{
+  "nodes": [
+    {
+      "id": "github_workflows_deploy_pages",
+      "label": "deploy-pages.yml",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_on",
+      "label": "on",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_on_push",
+      "label": "push",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_push_branches",
+      "label": "branches",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_on_workflow_dispatch",
+      "label": "workflow_dispatch",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_permissions",
+      "label": "permissions",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_permissions_contents",
+      "label": "contents",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_permissions_pages",
+      "label": "pages",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_permissions_id_token",
+      "label": "id-token",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_concurrency",
+      "label": "concurrency",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_concurrency_group",
+      "label": "group",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_concurrency_cancel_in_progress",
+      "label": "cancel-in-progress",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_jobs",
+      "label": "jobs",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_jobs_deploy",
+      "label": "deploy",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_deploy_environment",
+      "label": "environment",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_environment_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_environment_url",
+      "label": "url",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_deploy_runs_on",
+      "label": "runs-on",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_deploy_steps",
+      "label": "steps",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L23",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_steps_uses",
+      "label": "uses",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_steps_with",
+      "label": "with",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_with_path",
+      "label": "path",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "github_workflows_deploy_pages_steps_id",
+      "label": "id",
+      "file_type": "code",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L29",
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "github_workflows_deploy_pages",
+      "target": "github_workflows_deploy_pages_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages",
+      "target": "github_workflows_deploy_pages_on",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_on",
+      "target": "github_workflows_deploy_pages_on_push",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_on_push",
+      "target": "github_workflows_deploy_pages_push_branches",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_on",
+      "target": "github_workflows_deploy_pages_on_workflow_dispatch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages",
+      "target": "github_workflows_deploy_pages_permissions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_permissions",
+      "target": "github_workflows_deploy_pages_permissions_contents",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_permissions",
+      "target": "github_workflows_deploy_pages_permissions_pages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_permissions",
+      "target": "github_workflows_deploy_pages_permissions_id_token",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages",
+      "target": "github_workflows_deploy_pages_concurrency",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_concurrency",
+      "target": "github_workflows_deploy_pages_concurrency_group",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_concurrency",
+      "target": "github_workflows_deploy_pages_concurrency_cancel_in_progress",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages",
+      "target": "github_workflows_deploy_pages_jobs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_jobs",
+      "target": "github_workflows_deploy_pages_jobs_deploy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_jobs_deploy",
+      "target": "github_workflows_deploy_pages_deploy_environment",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_environment",
+      "target": "github_workflows_deploy_pages_environment_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_environment",
+      "target": "github_workflows_deploy_pages_environment_url",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_jobs_deploy",
+      "target": "github_workflows_deploy_pages_deploy_runs_on",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_jobs_deploy",
+      "target": "github_workflows_deploy_pages_deploy_steps",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_steps",
+      "target": "github_workflows_deploy_pages_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_steps",
+      "target": "github_workflows_deploy_pages_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_steps",
+      "target": "github_workflows_deploy_pages_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_steps",
+      "target": "github_workflows_deploy_pages_steps_with",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_steps_with",
+      "target": "github_workflows_deploy_pages_with_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_steps",
+      "target": "github_workflows_deploy_pages_steps_id",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "github_workflows_deploy_pages_deploy_steps",
+      "target": "github_workflows_deploy_pages_steps_uses",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".github/workflows/deploy-pages.yml",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\.vscode\\settings.json"
+  ],
+  "extracted_sources": [
+    "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\.github\\workflows\\deploy-pages.yml",
+    "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\.vscode\\settings.json"
+  ]
+}

@@ -1,369 +1,2544 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IRCTC Coach Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>IRCTC Train Coach & Berth Vacancy Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9;color:#172033}.header{background:#0f172a;color:#fff;padding:18px 24px}.header h2{margin:0;font-size:1.25rem}.search{background:#fff;padding:16px 24px;display:flex;gap:10px;flex-wrap:wrap;box-shadow:0 1px 3px rgba(15,23,42,.08)}input,select,button{padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}input,select{min-width:145px}select:disabled{background:#f1f5f9;color:#94a3b8;cursor:not-allowed}button{cursor:pointer;background:#2563eb;color:#fff;border-color:#2563eb;transition:transform .15s,filter .15s}button:hover{filter:brightness(.94)}button:active{transform:scale(.97)}.train-strip,.coach-list{padding:16px 24px;display:flex;gap:8px;flex-wrap:wrap}.train-strip{padding-bottom:0;font-weight:600}.coach-chip{background:#fff;padding:10px 14px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.15);cursor:pointer;min-width:112px}.selected{outline:3px solid #2563eb}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 24px}.card{background:#fff;padding:14px 16px;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.08);color:#64748b}.card h2{margin:5px 0 0;color:#172033}.main{display:flex;gap:16px;padding:0 24px 24px}.left{flex:2;min-width:0}.right{flex:1;min-width:250px}.bay{background:#fff;margin-bottom:12px;padding:14px;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.08)}.bay h3{margin:0 0 12px;font-size:1rem}.berths{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.berth{border:none;color:#fff;padding:12px 6px;border-radius:8px;font-weight:bold;min-height:58px}.free{background:#16a34a}.occupied{background:#dc2626}.partial{background:#f59e0b}.details{background:#fff;padding:16px;border-radius:12px;box-shadow:0 1px 4px rgba(15,23,42,.08)}.details h2{margin-top:0}.segment{border:1px solid #e2e8f0;margin:8px 0;padding:10px;border-radius:8px;line-height:1.45}.modal{display:none;position:fixed;inset:0;z-index:10;background:rgba(15,23,42,.55);padding:16px;align-items:flex-end}.modal.open{display:flex}.modal-card{width:min(100%,520px);max-height:82vh;overflow:auto;margin:auto auto 0;background:#fff;border-radius:18px 18px 12px 12px;padding:20px;box-shadow:0 -8px 30px rgba(15,23,42,.25);position:relative}.modal-close{position:absolute;right:14px;top:12px;background:#e2e8f0;color:#172033;border:0;border-radius:50%;width:34px;height:34px;padding:0;font-size:1.4rem;line-height:1}.modal-card .details{box-shadow:none;padding:4px 0 0}
-@media(max-width:900px){.main{flex-direction:column}.stats{grid-template-columns:repeat(2,1fr)}.right{display:none}}
-@media(max-width:600px){.header{padding:16px}.search,.train-strip,.coach-list,.stats{padding-left:16px;padding-right:16px}.search{display:grid;grid-template-columns:1fr 1fr}.search input,.search select{min-width:0;width:100%}.search button{grid-column:1/-1;width:100%}.train-strip{font-size:.92rem}.coach-list{flex-wrap:nowrap;overflow-x:auto;padding-top:12px;padding-bottom:14px}.coach-chip{flex:0 0 auto}.stats{gap:8px}.card{padding:12px}.card h2{font-size:1.35rem}.main{padding:0 16px 20px}.right{display:none}.bay{padding:12px}.berths{grid-template-columns:repeat(4,1fr);gap:7px}.berth{min-width:0;font-size:.82rem;padding:9px 3px;min-height:54px}}
-.train-picker,.station-picker{position:relative}.train-picker input,.station-picker input{width:220px}.train-options{display:none;position:absolute;top:calc(100% + 6px);left:0;width:min(440px,calc(100vw - 32px));max-height:300px;overflow-y:auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 24px rgba(15,23,42,.18);z-index:20}.train-options.open{display:block}.train-option{display:block;width:100%;padding:11px 12px;background:#fff;color:#172033;border:0;border-radius:0;text-align:left}.train-option:hover{background:#eff6ff}.train-options-message{padding:12px;color:#64748b;font-size:.9rem}@media(max-width:600px){.train-picker,.station-picker{grid-column:1/-1}.train-picker input,.station-picker input{width:100%}}
-.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:0 24px 16px}.filters select{min-width:175px}.filter-button{background:#fff;color:#334155;border-color:#cbd5e1}.filter-button.active{background:#2563eb;color:#fff;border-color:#2563eb}@media(max-width:600px){.filters{padding:0 16px 16px}.filters select{flex:1;min-width:140px}.filter-button{flex:1}}
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+  --accent: #f97316;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --border: #e2e8f0;
+  --border-focus: #3b82f6;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  
+  --free-bg: #ecfdf5;
+  --free-border: #10b981;
+  --free-solid: #059669;
+  --free-text: #065f46;
+  --free-glow: rgba(16, 185, 129, 0.18);
+
+  --occ-bg: #f8fafc;
+  --occ-border: #cbd5e1;
+  --occ-solid: #64748b;
+  --occ-text: #475569;
+
+  --part-bg: #fffbeb;
+  --part-border: #f59e0b;
+  --part-solid: #d97706;
+  --part-text: #92400e;
+  --part-glow: rgba(245, 158, 11, 0.2);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px -4px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --shadow-xl: 0 20px 40px -10px rgba(15, 23, 42, 0.18);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background: linear-gradient(135deg, #091326 0%, #0f1d3a 50%, #1e293b 100%);
+  color: #ffffff;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.train-icon-badge {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  flex-shrink: 0;
+}
+.logo-text-group {
+  display: flex;
+  flex-direction: column;
+}
+.logo-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 10%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.15;
+}
+.logo-subtitle {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+/* App Main Container */
+.app-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  width: 100%;
+  flex: 1;
+}
+
+/* Search Card */
+.search-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+.search-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.8fr 1.2fr auto;
+  gap: 1rem;
+  align-items: flex-end;
+}
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.form-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-light);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.form-input {
+  width: 100%;
+  padding: 0.75rem 0.85rem 0.75rem 2.6rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  outline: none;
+}
+.form-input:focus {
+  background-color: #ffffff;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.form-input:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  height: 44px;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-1px);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary.loading {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Autocomplete Dropdown */
+.autocomplete-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  z-index: 50;
+  scrollbar-width: thin;
+}
+.autocomplete-dropdown.open {
+  display: block;
+}
+.dropdown-item {
+  width: 100%;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dropdown-item:hover, .dropdown-item:focus {
+  background-color: var(--primary-light);
+  outline: none;
+}
+.dropdown-item-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dropdown-message {
+  padding: 0.85rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Loading State Card */
+.loading-card {
+  display: none;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.spinner-icon {
+  animation: spin 1s linear infinite;
+  color: var(--primary);
+  margin: 0 auto;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Notice Card */
+.notice-card {
+  display: none;
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.notice-icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.85rem;
+}
+.notice-warn .notice-icon-wrap { background: #fffbeb; color: #d97706; }
+.notice-error .notice-icon-wrap { background: #fef2f2; color: #dc2626; }
+.notice-info .notice-icon-wrap { background: #eff6ff; color: #2563eb; }
+
+/* Train Info Banner */
+.train-banner {
+  display: none;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.15rem 1.4rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.train-banner-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.train-title-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.train-number-tag {
+  background: #0f172a;
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+}
+.train-name-text {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+.train-route-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  background: #f1f5f9;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-top: 4px;
+}
+.train-chart-badge {
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chart-prepared {
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #10b981;
+}
+
+/* Coach Navigation Strip */
+.coach-strip-container {
+  display: none;
+  margin-bottom: 1.25rem;
+}
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+.section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.coach-scroll-wrap {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+.coach-chip {
+  flex: 0 0 auto;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  min-width: 115px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.coach-chip:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+}
+.coach-chip.selected {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+.coach-chip.selected .coach-name {
+  color: #ffffff;
+}
+.coach-chip.selected .coach-class {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.coach-chip.selected .coach-vacant {
+  color: #ffffff;
+}
+.coach-chip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.coach-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', monospace;
+}
+.coach-class {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.class-1a { background: #fae8ff; color: #86198f; }
+.class-2a { background: #ede9fe; color: #5b21b6; }
+.class-3a { background: #e0e7ff; color: #3730a3; }
+.class-3e { background: #e0f2fe; color: #0369a1; }
+.class-sl { background: #fef3c7; color: #92400e; }
+.class-cc { background: #f1f5f9; color: #334155; }
+.class-2s { background: #f1f5f9; color: #475569; }
+.class-other { background: #f1f5f9; color: #475569; }
+
+.coach-vacant {
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.vacant-has { color: var(--free-solid); }
+.vacant-none { color: var(--text-light); }
+
+/* Quick Filter Bar - Resilient Responsive Layout */
+.filter-toolbar {
+  display: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  width: 100%;
+}
+.filter-toolbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+.station-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.station-select-box {
+  flex: 1;
+  min-width: 0;
+}
+.filter-select {
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background-color: #f8fafc;
+  color: var(--text-main);
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.filter-select:focus {
+  border-color: var(--primary);
+  background-color: #fff;
+}
+.segment-arrow-icon {
+  color: var(--text-light);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+.status-pill-group {
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  gap: 3px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+.status-pill {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.status-pill:hover {
+  color: var(--text-main);
+}
+.status-pill.active {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.pill-counter {
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 9999px;
+  margin-left: 2px;
+  transition: all 0.15s ease;
+}
+.status-pill.active .pill-counter {
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+/* Stats Cards */
+.stats-grid {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.stat-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+}
+.stat-total::before { background: #3b82f6; }
+.stat-vacant::before { background: #10b981; }
+.stat-partial::before { background: #f59e0b; }
+.stat-occupied::before { background: #64748b; }
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.stat-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stat-total .stat-icon { background: #eff6ff; color: #2563eb; }
+.stat-vacant .stat-icon { background: #ecfdf5; color: #059669; }
+.stat-partial .stat-icon { background: #fffbeb; color: #d97706; }
+.stat-occupied .stat-icon { background: #f1f5f9; color: #475569; }
+
+.stat-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+/* Main Layout Split */
+.layout-split {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+@media (max-width: 1024px) {
+  .layout-split { grid-template-columns: 1fr; }
+  .right-sidebar { display: none; }
+}
+
+/* Coach Layout Viewport */
+.coach-viewport {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+.empty-initial-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  padding: 3rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.empty-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.85rem;
+  color: var(--text-light);
+}
+
+/* ========================================================
+   CLEAN MINIMALIST COACH & BERTH SCHEMATIC (AS REQUESTED)
+   ======================================================== */
+
+.coach-schematic-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 1. Coach Switcher Header (< Coach B3 3A >) */
+.schematic-coach-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 360px;
+  margin-bottom: 0.5rem;
+}
+.schematic-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.schematic-nav-btn:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #eff6ff;
+  transform: translateY(-1px);
+}
+.schematic-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-color: #e2e8f0;
+}
+.schematic-coach-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.schematic-coach-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  letter-spacing: -0.01em;
+}
+.schematic-coach-class {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* 2. Vacancy Summary Line (41 vacant • 30 partly • 1 booked) */
+.schematic-summary-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.summary-vacant { color: #16a34a; }
+.summary-partly { color: #d97706; }
+.summary-booked { color: #dc2626; }
+.summary-dot { color: #94a3b8; font-weight: 400; font-size: 0.8rem; }
+
+/* 3. Outer Coach Carriage Shell */
+.coach-schematic-carriage {
+  width: 100%;
+  max-width: 320px;
+  border: 2px solid #295b86;
+  border-radius: 22px;
+  padding: 10px 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(41, 91, 134, 0.08);
+  box-sizing: border-box;
+}
+.carriage-end-marker {
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.12em;
+  padding: 4px 0 8px;
+  border-bottom: 1.5px dashed #cbd5e1;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.carriage-end-marker.bottom {
+  border-bottom: none;
+  border-top: 1.5px dashed #cbd5e1;
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding: 8px 0 4px;
+}
+
+/* 4. Schematic Bay Card */
+.schematic-bay {
+  border: 1.5px solid #dbeafe;
+  border-radius: 12px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+.schematic-bay-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 4px 0 4px 2px;
+}
+.schematic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+}
+.schematic-main-group {
+  display: flex;
+  gap: 6px;
+}
+.schematic-side-group {
+  display: flex;
+  gap: 6px;
+}
+.schematic-aisle-gap {
+  flex: 1;
+  min-width: 8px;
+}
+
+/* 5. Minimalist Berth Pill */
+.schematic-pill {
+  width: 44px;
+  height: 48px;
+  border-radius: 9px;
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+  box-sizing: border-box;
+}
+.schematic-pill:hover {
+  transform: translateY(-1px);
+}
+.schematic-pill .pill-number {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.schematic-pill .pill-code {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+/* Vacant - Soft Light Mint Green */
+.schematic-pill.pill-vacant {
+  background: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+/* Partly - Soft Amber with Diagonal Striping */
+.schematic-pill.pill-partly {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fffbeb,
+    #fffbeb 4px,
+    #fef3c7 4px,
+    #fef3c7 8px
+  );
+  border-color: #fcd34d;
+  color: #b45309;
+}
+
+/* Booked - Soft Light Pink/Red */
+.schematic-pill.pill-booked {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #dc2626;
+}
+
+/* Selected - Dark Navy Ring */
+.schematic-pill.pill-selected {
+  border: 2.5px solid #0f2f57 !important;
+  box-shadow: 0 0 0 2px rgba(15, 47, 87, 0.25);
+  transform: scale(1.04);
+}
+
+.schematic-pill.filter-dimmed {
+  opacity: 0.22 !important;
+  filter: grayscale(0.7);
+}
+
+/* Sidebar Details */
+.details-sidebar {
+  background: var(--bg-card);
+  border-radius: var(--radius-xl);
+  padding: 1.4rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+.details-empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+}
+.empty-state-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+.empty-state-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Active Berth Details */
+.detail-header-card {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+.detail-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.detail-coach-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 7px;
+  border-radius: 5px;
+  letter-spacing: 0.05em;
+}
+.detail-berth-number {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  line-height: 1;
+}
+.detail-berth-type {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.detail-section-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Station Route Segments Timeline */
+.journey-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.segment-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+.segment-card.seg-vacant {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+}
+.segment-card.seg-occupied {
+  background: #ffffff;
+  border-color: var(--border);
+}
+.segment-stations {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.station-node {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.station-bullet {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+.bullet-origin { background: #3b82f6; box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.2); }
+.bullet-dest { background: #10b981; box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2); }
+
+.station-fullname {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+.segment-connector {
+  width: 2px;
+  height: 10px;
+  background: #cbd5e1;
+  margin-left: 3.5px;
+}
+.segment-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  font-size: 0.72rem;
+}
+.segment-status-badge {
+  font-weight: 700;
+  padding: 1.5px 7px;
+  border-radius: 9999px;
+  text-transform: uppercase;
+}
+.badge-seg-free { background: #d1fae5; color: #065f46; }
+.badge-seg-occ { background: #fee2e2; color: #991b1b; }
+.quota-tag { color: var(--text-muted); font-weight: 600; }
+
+/* Mobile Bottom Sheet */
+.modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-backdrop.open {
+  display: flex;
+}
+.modal-sheet {
+  background: #ffffff;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal-sheet-header {
+  padding: 0.9rem 1.15rem 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.modal-drag-bar {
+  width: 36px;
+  height: 4px;
+  background: #cbd5e1;
+  border-radius: 9999px;
+  margin: 0 auto 6px;
+}
+.modal-sheet-body {
+  padding: 1.15rem;
+  overflow-y: auto;
+}
+.btn-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: none;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+  .search-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .app-content {
+    padding: 0.85rem;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .filter-toolbar {
+    padding: 0.75rem 0.65rem;
+  }
+  .filter-toolbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+  .station-filters {
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+  }
+  .station-select-box {
+    width: 100%;
+  }
+  .segment-arrow-icon {
+    display: none;
+  }
+  .status-pill-group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 3px;
+    box-sizing: border-box;
+  }
+  .status-pill {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+    padding: 5px 3px;
+    font-size: 0.71rem;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .status-pill[data-status="all"] {
+    flex: 0 0 auto;
+    padding: 5px 7px;
+  }
+  .status-pill[data-status="occupied"] {
+    flex: 1.15;
+  }
+  .pill-counter {
+    font-size: 0.66rem;
+    padding: 1px 4.5px;
+    margin-left: 2px;
+  }
+  @media (max-width: 320px) {
+    .status-pill-group {
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      flex: 1 1 45%;
+    }
+  }
+  .coach-schematic-carriage {
+    max-width: 100%;
+  }
+  @media (max-width: 380px) {
+    .coach-schematic-carriage {
+      padding: 8px 6px;
+    }
+    .schematic-bay {
+      padding: 5px 6px;
+    }
+    .schematic-pill {
+      width: 40px;
+      height: 46px;
+    }
+    .schematic-pill .pill-number {
+      font-size: 0.92rem;
+    }
+    .schematic-pill .pill-code {
+      font-size: 0.62rem;
+    }
+  }
+}
 </style>
 </head>
 <body>
-<div class="header"><h2>IRCTC Coach Dashboard</h2></div>
 
-<div class="search">
-<div class="train-picker">
-<input id="trainNo" placeholder="Train number or name" autocomplete="off" aria-label="Train number or train name" aria-expanded="false" aria-controls="trainOptions">
-<div id="trainOptions" class="train-options" role="listbox"></div>
-</div>
-<div class="station-picker">
-<input id="boardingStation" disabled placeholder="Select a train first" autocomplete="off" aria-label="Boarding station" aria-expanded="false" aria-controls="boardingOptions">
-<div id="boardingOptions" class="train-options" role="listbox"></div>
-</div>
-<input id="journeyDate" type="date" aria-label="Journey date">
-<button onclick="loadTrain()">Load Train</button>
-</div>
+<!-- Header -->
+<header class="app-header">
+  <div class="header-container">
+    <div class="logo-area">
+      <div class="train-icon-badge">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="16" rx="2"/>
+          <path d="M4 11h16"/>
+          <path d="M12 3v8"/>
+          <path d="M8 19l-2 3"/>
+          <path d="M16 19l2 3"/>
+          <circle cx="8" cy="15" r="1"/>
+          <circle cx="16" cy="15" r="1"/>
+        </svg>
+      </div>
+      <div class="logo-text-group">
+        <h1 class="logo-title">RailVacancy</h1>
+        <p class="logo-subtitle">IRCTC Coach & Berth Vacancy Dashboard</p>
+      </div>
+    </div>
+  </div>
+</header>
 
-<div id="trainInfo" class="train-strip"></div>
-<div id="coachList" class="coach-list"></div>
+<!-- Main App -->
+<main class="app-content">
 
-<div class="filters" id="berthFilters">
-<select id="filterFrom" disabled aria-label="Filter start station"><option>Start station</option></select>
-<select id="filterTo" disabled aria-label="Filter end station"><option>End station</option></select>
-<button type="button" class="filter-button active" data-status="all">All</button>
-<button type="button" class="filter-button" data-status="free">Vacant</button>
-<button type="button" class="filter-button" data-status="occupied">Occupied</button>
-<button type="button" class="filter-button" data-status="partial">Partial</button>
-</div>
+  <!-- Search Card -->
+  <section class="search-card">
+    <div class="search-grid">
+      <!-- Train Input -->
+      <div class="form-group">
+        <label class="form-label" for="trainInput">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="M8 19l-2 3"/><path d="M16 19l2 3"/></svg>
+          Train Number / Name
+        </label>
+        <div class="input-with-icon">
+          <span class="input-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input id="trainInput" class="form-input" placeholder="e.g. 12301 or Rajdhani" autocomplete="off" aria-label="Train number or name">
+        </div>
+        <div id="trainDropdown" class="autocomplete-dropdown" role="listbox"></div>
+      </div>
 
-<div class="stats">
-<div class="card">Total <h2 id="total">0</h2></div>
-<div class="card">Free <h2 id="free">0</h2></div>
-<div class="card">Occupied <h2 id="occ">0</h2></div>
-<div class="card">Partial <h2 id="partial">0</h2></div>
-</div>
+      <!-- Boarding Station -->
+      <div class="form-group">
+        <label class="form-label" for="boardingInput">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+          Boarding Station
+        </label>
+        <div class="input-with-icon">
+          <span class="input-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+          </span>
+          <input id="boardingInput" class="form-input" disabled placeholder="Select a train first" autocomplete="off" aria-label="Boarding station">
+        </div>
+        <div id="boardingDropdown" class="autocomplete-dropdown" role="listbox"></div>
+      </div>
 
-<div class="main">
-<div class="left" id="coachArea"></div>
-<div class="right"><div id="details" class="details">Select a berth</div></div>
-</div>
+      <!-- Journey Date -->
+      <div class="form-group">
+        <label class="form-label" for="journeyDateInput">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Journey Date
+        </label>
+        <div class="input-with-icon">
+          <span class="input-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <input id="journeyDateInput" type="date" class="form-input" aria-label="Journey date">
+        </div>
+      </div>
 
-<div id="berthModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Berth details">
-  <div class="modal-card">
-    <button class="modal-close" type="button" aria-label="Close berth details" onclick="closeBerthModal()">&times;</button>
-    <div id="modalDetails" class="details"></div>
+      <!-- Action Button -->
+      <button id="btnFetch" class="btn-primary" onclick="loadTrainComposition()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Check Vacancy
+      </button>
+    </div>
+  </section>
+
+  <!-- Live Loading State Indicator -->
+  <section id="loadingState" class="loading-card">
+    <svg class="spinner-icon" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+    </svg>
+    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-top: 0.85rem;">Connecting to IRCTC Charts…</h3>
+    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;">Fetching live coach rake and berth vacancy details.</p>
+  </section>
+
+  <!-- Notification / Error State Banner -->
+  <section id="noticeCard" class="notice-card notice-warn">
+    <div class="notice-icon-wrap">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <h3 id="noticeTitle" style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem;">Chart Not Prepared</h3>
+    <p id="noticeDesc" style="font-size: 0.85rem; color: var(--text-muted); max-width: 500px; margin: 0 auto; line-height: 1.45;">Chart not prepared yet for this train and date. Indian Railways usually prepares the first chart 4 hours prior to departure.</p>
+  </section>
+
+  <!-- Train Overview Banner -->
+  <section id="trainBanner" class="train-banner">
+    <div class="train-banner-header">
+      <div class="train-title-area">
+        <span id="bannerTrainNo" class="train-number-tag"></span>
+        <div>
+          <h2 id="bannerTrainName" class="train-name-text"></h2>
+          <div id="bannerRoutePill" class="train-route-pill">
+            <span id="bannerFrom"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <span id="bannerTo"></span>
+          </div>
+        </div>
+      </div>
+      <div id="bannerChartStatus" class="train-chart-badge chart-prepared">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Chart Prepared</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coach Selector Strip -->
+  <section id="coachSection" class="coach-strip-container">
+    <div class="section-title-row">
+      <span class="section-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+        Select Coach
+      </span>
+      <span id="coachCountBadge" style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);"></span>
+    </div>
+    <div id="coachListWrap" class="coach-scroll-wrap"></div>
+  </section>
+
+  <!-- Filter Toolbar (Overflow-Proof) -->
+  <section id="filterToolbar" class="filter-toolbar">
+    <div class="filter-toolbar-inner">
+      <div class="station-filters">
+        <div class="station-select-box">
+          <select id="filterFromStation" class="filter-select" aria-label="From station filter">
+            <option value="">Boarding: Entire Route</option>
+          </select>
+        </div>
+        <div class="segment-arrow-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="station-select-box">
+          <select id="filterToStation" class="filter-select" aria-label="To station filter">
+            <option value="">Deboarding: Entire Route</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Status filter pills -->
+      <div class="status-pill-group">
+        <button type="button" class="status-pill active" data-status="all">All</button>
+        <button type="button" class="status-pill" data-status="free">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--free-solid); flex-shrink: 0;"></span>
+          Vacant
+        </button>
+        <button type="button" class="status-pill" data-status="partial">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: var(--part-solid); flex-shrink: 0;"></span>
+          Partial
+        </button>
+        <button type="button" class="status-pill" data-status="occupied">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; flex-shrink: 0;"></span>
+          Occupied
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Grid -->
+  <section id="statsSection" class="stats-grid">
+    <div class="stat-card stat-total">
+      <div class="stat-header">
+        <span class="stat-label">Total Berths</span>
+        <div class="stat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h10M7 9h2M15 9h2M7 19v2M17 19v2"/></svg>
+        </div>
+      </div>
+      <div id="statTotal" class="stat-value">0</div>
+    </div>
+    <div class="stat-card stat-vacant">
+      <div class="stat-header">
+        <span class="stat-label">Vacant Berths</span>
+        <div class="stat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+      </div>
+      <div id="statFree" class="stat-value">0</div>
+    </div>
+    <div class="stat-card stat-partial">
+      <div class="stat-header">
+        <span class="stat-label">Partial Vacancy</span>
+        <div class="stat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+      </div>
+      <div id="statPartial" class="stat-value">0</div>
+    </div>
+    <div class="stat-card stat-occupied">
+      <div class="stat-header">
+        <span class="stat-label">Occupied Berths</span>
+        <div class="stat-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+      </div>
+      <div id="statOcc" class="stat-value">0</div>
+    </div>
+  </section>
+
+  <!-- Coach Visualizer & Sidebar Split -->
+  <div class="layout-split">
+    <!-- Coach Layout Viewport -->
+    <div id="coachViewport" class="coach-viewport">
+      <div id="emptyCoachMessage" class="empty-initial-card">
+        <div class="empty-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/></svg>
+        </div>
+        <h3 class="empty-state-title">Search for a Train to Begin</h3>
+        <p class="empty-state-desc">Enter a train number or name above and click Check Vacancy to view live coach composition and available berths.</p>
+      </div>
+
+      <div id="coachArea"></div>
+    </div>
+
+    <!-- Desktop Sidebar -->
+    <aside class="right-sidebar">
+      <div id="detailsSidebar" class="details-sidebar">
+        <div class="details-empty-state">
+          <div class="empty-icon-wrap">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          </div>
+          <h4 class="empty-state-title">Select Any Berth</h4>
+          <p class="empty-state-desc">Click on any berth card to inspect full station names, codes, and journey leg vacancies.</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</main>
+
+<!-- Mobile Bottom Sheet -->
+<div id="berthModal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-sheet">
+    <div class="modal-sheet-header">
+      <div>
+        <div class="modal-drag-bar"></div>
+        <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Berth Availability Details</span>
+      </div>
+      <button class="btn-close" type="button" aria-label="Close details" onclick="closeBerthModal()">&times;</button>
+    </div>
+    <div id="modalDetailsContent" class="modal-sheet-body"></div>
   </div>
 </div>
 
 <script>
-let trainMeta=null, berthData=[], trainList=[], trainListError=false, haltList=[], routeStations=[], selectedBoardingCode='', activeStatus='all';
+// State variables
+let trainMeta = null;
+let berthData = [];
+let trainList = [];
+let trainListError = false;
+let haltList = [];
+let routeStations = [];
+let selectedBoardingCode = '';
+let activeStatus = 'all';
+let currentSelectedBerthNo = null;
+let currentSelectedCoachName = '';
 
-function trainNumber(value){
- const match=String(value).match(/^\s*(\d{5})/);
- return match ? match[1] : String(value).trim();
+// Comprehensive Station Name & Code Dictionary for Indian Railways
+const STATION_NAMES = {
+  "NDLS": "New Delhi", "DLI": "Delhi Old", "NZM": "Hazrat Nizamuddin", "ANVT": "Anand Vihar Terminal",
+  "CNB": "Kanpur Central", "PRYJ": "Prayagraj Junction", "ALD": "Allahabad", "DDU": "Pt. Deen Dayal Upadhyaya Jn",
+  "BSB": "Varanasi Junction", "GKP": "Gorakhpur Junction", "LKO": "Lucknow Charbagh", "LJN": "Lucknow Junction",
+  "MB": "Moradabad", "BE": "Bareilly", "SPN": "Shahjahanpur", "HWH": "Howrah Junction", "SDAH": "Sealdah",
+  "KOAA": "Kolkata", "ASN": "Asansol Junction", "DHN": "Dhanbad Junction", "GAYA": "Gaya Junction",
+  "PNBE": "Patna Junction", "DNR": "Danapur", "PPTA": "Patliputra", "MGS": "Mughalsarai", "BJU": "Barauni Junction",
+  "KIR": "Katihar Junction", "NJP": "New Jalpaiguri", "GHY": "Guwahati", "KYQ": "Kamakhya", "DBRG": "Dibrugarh",
+  "CSMT": "Mumbai CSMT", "CSTM": "Mumbai CSMT", "DR": "Dadar Central", "DDR": "Dadar Western",
+  "MMCT": "Mumbai Central", "BDTS": "Bandra Terminus", "LTT": "Lokmanya Tilak Terminus", "TNA": "Thane",
+  "KYN": "Kalyan Junction", "PNVL": "Panvel", "PUNE": "Pune Junction", "SUR": "Solapur", "BSL": "Bhusaval Junction",
+  "NGP": "Nagpur Junction", "BPL": "Bhopal Junction", "RKMP": "Rani Kamlapati", "ET": "Itarsi Junction",
+  "JBP": "Jabalpur", "GWL": "Gwalior Junction", "JHS": "Virangana Lakshmibai Jhansi", "VGLJ": "Virangana Lakshmibai Jhansi",
+  "AGC": "Agra Cantt", "AF": "Agra Fort", "MTJ": "Mathura Junction", "KOTA": "Kota Junction",
+  "RTM": "Ratlam Junction", "BRC": "Vadodara Junction", "ADI": "Ahmedabad Junction", "ST": "Surat",
+  "RJT": "Rajkot Junction", "HAPA": "Hapa", "JAM": "Jamnagar", "BH": "Bharuch Junction",
+  "JP": "Jaipur Junction", "AII": "Ajmer Junction", "JU": "Jodhpur Junction", "BKN": "Bikaner Junction",
+  "MAS": "MGR Chennai Central", "MS": "Chennai Egmore", "TBM": "Tambaram", "CBE": "Coimbatore Junction",
+  "MDU": "Madurai Junction", "TPJ": "Tiruchchirappalli Jn", "SA": "Salem Junction", "ED": "Erode Junction",
+  "TVC": "Thiruvananthapuram Central", "ERS": "Ernakulam Junction", "ERN": "Ernakulam Town", "CLT": "Kozhikode",
+  "CAN": "Kannur", "SBC": "KSR Bengaluru City", "YPR": "Yesvantpur Junction", "SMVB": "Sir M. Visvesvaraya Terminal",
+  "UBL": "Hubballi Junction", "MYS": "Mysuru Junction", "HYB": "Hyderabad Deccan", "SC": "Secunderabad Junction",
+  "KCG": "Kacheguda", "BZA": "Vijayawada Junction", "VSKP": "Visakhapatnam Junction", "VZM": "Vizianagaram Jn",
+  "BBS": "Bhubaneswar", "PURI": "Puri", "CTC": "Cuttack", "ROU": "Rourkela", "TATA": "Tatanagar Junction",
+  "R": "Raipur Junction", "BSP": "Bilaspur Junction", "DURG": "Durg Junction", "RIG": "Raigarh",
+  "ASR": "Amritsar Junction", "JUC": "Jalandhar City", "LDH": "Ludhiana Junction", "CDG": "Chandigarh",
+  "UMB": "Ambala Cantt", "KLK": "Kalka", "SVDK": "Shri Mata Vaishno Devi Katra", "JAT": "Jammu Tawi",
+  "DDN": "Dehradun", "HW": "Haridwar", "RMR": "Ramnagar", "KGM": "Kathgodam"
+};
+
+// Premium SVG Icons for Berth Types (No Emojis!)
+const BERTH_ICONS = {
+  "LB": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 15h20M4 15V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v7M2 19v2M22 19v2"/><line x1="4" y1="11" x2="12" y2="11"/></svg>`,
+  "L": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 19h20M2 15h20M4 15V8a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v7M2 19v2M22 19v2"/><line x1="4" y1="11" x2="12" y2="11"/></svg>`,
+  "MB": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M2 6v14M22 6v14M6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><line x1="2" y1="17" x2="22" y2="17" stroke-dasharray="2 2"/></svg>`,
+  "M": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M2 6v14M22 6v14M6 12V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"/><line x1="2" y1="17" x2="22" y2="17" stroke-dasharray="2 2"/></svg>`,
+  "UB": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M4 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 21V7M22 21V7M18 7v14M15 11h6M15 15h6M15 19h6"/></svg>`,
+  "U": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M4 7V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v3M2 21V7M22 21V7M18 7v14M15 11h6M15 15h6M15 19h6"/></svg>`,
+  "SL": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 15h18M9 3v12M3 9h6"/></svg>`,
+  "SU": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M15 9v12M15 15h6"/></svg>`,
+  "SM": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M15 3v18"/></svg>`,
+  "WS": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="3" x2="12" y2="21"/></svg>`,
+  "MS": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6 14h12v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/></svg>`,
+  "AS": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 19h10M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM6 14h12v4a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/></svg>`,
+  "CP": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h2M9 13h2"/></svg>`,
+  "CB": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 9h6M9 13h6"/></svg>`,
+  "DEFAULT": `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="3" y1="12" x2="21" y2="12"/></svg>`
+};
+
+const BERTH_INFO = {
+  "LB": { name: "Lower Berth", class: "style-lb", desc: "Lower bunk bed", short: "LB", tier: "Lower Bunk", tierShort: "Lower", isSide: false, rank: 1, icon: "LB" },
+  "L":  { name: "Lower Berth", class: "style-lb", desc: "Lower bunk bed", short: "LB", tier: "Lower Bunk", tierShort: "Lower", isSide: false, rank: 1, icon: "LB" },
+  "MB": { name: "Middle Berth", class: "style-mb", desc: "Foldable middle bed", short: "MB", tier: "Middle Bunk", tierShort: "Middle", isSide: false, rank: 2, icon: "MB" },
+  "M":  { name: "Middle Berth", class: "style-mb", desc: "Foldable middle bed", short: "MB", tier: "Middle Bunk", tierShort: "Middle", isSide: false, rank: 2, icon: "MB" },
+  "UB": { name: "Upper Berth", class: "style-ub", desc: "Top overhead bed", short: "UB", tier: "Upper Bunk", tierShort: "Upper", isSide: false, rank: 3, icon: "UB" },
+  "U":  { name: "Upper Berth", class: "style-ub", desc: "Top overhead bed", short: "UB", tier: "Upper Bunk", tierShort: "Upper", isSide: false, rank: 3, icon: "UB" },
+  "SL": { name: "Side Lower", class: "style-sl", desc: "Side window bed", short: "SL", tier: "Side Lower (Window)", tierShort: "Side Lower", isSide: true, rank: 1, icon: "SL" },
+  "R":  { name: "Side Lower", class: "style-sl", desc: "Side window bed", short: "SL", tier: "Side Lower (Window)", tierShort: "Side Lower", isSide: true, rank: 1, icon: "SL" },
+  "SU": { name: "Side Upper", class: "style-su", desc: "Side overhead bed", short: "SU", tier: "Side Upper Bunk", tierShort: "Side Upper", isSide: true, rank: 3, icon: "SU" },
+  "P":  { name: "Side Upper", class: "style-su", desc: "Side overhead bed", short: "SU", tier: "Side Upper Bunk", tierShort: "Side Upper", isSide: true, rank: 3, icon: "SU" },
+  "SM": { name: "Side Middle", class: "style-mb", desc: "Side middle bed", short: "SM", tier: "Side Middle Bunk", tierShort: "Side Mid", isSide: true, rank: 2, icon: "SM" },
+  "Q":  { name: "Side Middle", class: "style-mb", desc: "Side middle bed", short: "SM", tier: "Side Middle Bunk", tierShort: "Side Mid", isSide: true, rank: 2, icon: "SM" },
+  "WS": { name: "Window Seat", class: "style-ws", desc: "Window chair seat", short: "WS", tier: "Window Seat", tierShort: "Window", isSide: false, rank: 1, icon: "WS" },
+  "W":  { name: "Window Seat", class: "style-ws", desc: "Window chair seat", short: "WS", tier: "Window Seat", tierShort: "Window", isSide: false, rank: 1, icon: "WS" },
+  "MS": { name: "Middle Seat", class: "style-mb", desc: "Middle chair seat", short: "MS", tier: "Middle Seat", tierShort: "Middle", isSide: false, rank: 2, icon: "MS" },
+  "AS": { name: "Aisle Seat", class: "style-lb", desc: "Aisle corridor seat", short: "AS", tier: "Aisle Seat", tierShort: "Aisle", isSide: false, rank: 3, icon: "AS" },
+  "A":  { name: "Aisle Seat", class: "style-lb", desc: "Aisle corridor seat", short: "AS", tier: "Aisle Seat", tierShort: "Aisle", isSide: false, rank: 3, icon: "AS" },
+  "T":  { name: "Chair Seat", class: "style-cc", desc: "Chair car passenger seat", short: "ST", tier: "Chair Seat", tierShort: "Seat", isSide: false, rank: 2, icon: "MS" },
+  "CP": { name: "Coupe (2 Berths)", class: "style-lb", desc: "Private coupe cabin", short: "CP", tier: "2-Berth Private Coupe", tierShort: "Coupe", isSide: false, rank: 1, icon: "CP" },
+  "CB": { name: "Cabin (4 Berths)", class: "style-ub", desc: "Enclosed 4-berth cabin", short: "CB", tier: "4-Berth Private Cabin", tierShort: "Cabin", isSide: false, rank: 1, icon: "CB" }
+};
+
+function getBerthDetails(b, classCode = '') {
+  const rawCode = String(b?.berthCode || '').trim().toUpperCase();
+  const info = BERTH_INFO[rawCode] ? { ...BERTH_INFO[rawCode] } : {
+    name: rawCode ? `Berth (${rawCode})` : "Berth",
+    class: "style-other",
+    desc: "Train berth",
+    short: rawCode || "B",
+    tier: "Berth",
+    tierShort: "Berth",
+    isSide: false,
+    rank: 1,
+    icon: "DEFAULT"
+  };
+
+  // Chair Car Seat position refinement (Window, Middle, Aisle)
+  const isCC = ['CC', '2S', 'EC', 'EA', 'EV', 'EXE', 'VS'].includes((classCode || '').toUpperCase());
+  if (isCC && rawCode === 'T') {
+    const bNum = Number(b.berthNo) || 1;
+    const mod = bNum % 5;
+    if (mod === 2 || mod === 7) {
+      info.name = "Middle Seat";
+      info.short = "MS";
+      info.tier = "Middle Seat";
+      info.tierShort = "Middle";
+      info.icon = "MS";
+    } else {
+      info.name = "Aisle Seat";
+      info.short = "AS";
+      info.tier = "Aisle Seat";
+      info.tierShort = "Aisle";
+      info.icon = "AS";
+    }
+  }
+
+  return info;
 }
 
-async function loadTrainOptions(){
- try{
-  const r=await fetch('./train-list.txt');
-  if(!r.ok) throw new Error('Train list could not be loaded');
-  const text=await r.text();
-  trainList=(text.match(/"[^"\r\n]+"/g)||[]).map(item=>item.slice(1,-1));
-  if(!trainList.length) throw new Error('The local train list is empty or invalid');
-  renderTrainOptions();
- }catch(error){
-  trainListError=true;
-  renderTrainOptions();
-  console.warn('Unable to load train suggestions.',error);
- }
+// Quota Descriptions
+const QUOTA_NAMES = {
+  "GN": "General Quota (GN)",
+  "TQ": "Tatkal Quota (TQ)",
+  "PT": "Premium Tatkal (PT)",
+  "LD": "Ladies Quota (LD)",
+  "SS": "Senior Citizen / Lower Berth (SS)",
+  "HP": "Physically Handicapped (HP)",
+  "DF": "Defence Quota (DF)",
+  "FT": "Foreign Tourist (FT)",
+  "DP": "Duty Pass (DP)",
+  "HO": "Headquarters / High Official (HO)",
+  "PQ": "Pooled Quota (PQ)",
+  "RL": "Remote Location Quota (RL)",
+  "RS": "Roadside Quota (RS)",
+  "RAC": "Reservation Against Cancellation"
+};
+
+// Helper: Extract 5-digit train number
+function parseTrainNumber(value) {
+  const match = String(value).match(/^\s*(\d{5})/);
+  return match ? match[1] : String(value).trim();
 }
 
-function renderTrainOptions(){
- const query=trainNo.value.trim().toLowerCase();
- trainOptions.innerHTML='';
- if(!query){
-  closeTrainOptions();
-  return;
- }
- let message='';
- if(trainListError) message='Unable to load the local train list. Please enter the train number.';
- else if(!trainList.length) message='Loading train list…';
- else{
-  const matches=trainList.filter(train=>train.toLowerCase().includes(query)).slice(0,50);
-  if(!matches.length) message='No matching trains found.';
-  matches.forEach(train=>{
-   const option=document.createElement('button');
-   option.type='button'; option.className='train-option'; option.setAttribute('role','option'); option.textContent=train;
-   option.onclick=()=>selectTrain(train);
-   trainOptions.appendChild(option);
+// Station Name Resolution (Station Name + Station Code)
+function getStationDisplayName(code) {
+  if (!code) return "Unknown";
+  const upper = String(code).trim().toUpperCase();
+  
+  const foundRoute = routeStations.find(s => s.code.toUpperCase() === upper);
+  if (foundRoute && foundRoute.name) {
+    return `${foundRoute.name} (${upper})`;
+  }
+  
+  const foundHalt = haltList.find(s => s.code.toUpperCase() === upper);
+  if (foundHalt && foundHalt.name) {
+    return `${foundHalt.name} (${upper})`;
+  }
+  
+  if (STATION_NAMES[upper]) {
+    return `${STATION_NAMES[upper]} (${upper})`;
+  }
+  
+  return `${upper} (${upper})`;
+}
+
+// Clear all previous results when starting new query
+function clearPreviousUI() {
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('noticeCard').style.display = 'none';
+  document.getElementById('trainBanner').style.display = 'none';
+  document.getElementById('coachSection').style.display = 'none';
+  document.getElementById('filterToolbar').style.display = 'none';
+  document.getElementById('statsSection').style.display = 'none';
+  document.getElementById('coachArea').innerHTML = '';
+  document.getElementById('emptyCoachMessage').style.display = 'none';
+  
+  // Reset desktop sidebar
+  document.getElementById('detailsSidebar').innerHTML = `
+    <div class="details-empty-state">
+      <div class="empty-icon-wrap">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      </div>
+      <h4 class="empty-state-title">Select Any Berth</h4>
+      <p class="empty-state-desc">Click on any berth card to inspect full station names, codes, and journey leg vacancies.</p>
+    </div>
+  `;
+}
+
+// Show friendly notice card
+function showNotice(title, desc, type = 'warn') {
+  clearPreviousUI();
+  const card = document.getElementById('noticeCard');
+  card.className = `notice-card notice-${type}`;
+  document.getElementById('noticeTitle').textContent = title;
+  document.getElementById('noticeDesc').textContent = desc;
+  card.style.display = 'block';
+}
+
+// Initialize Dates
+function configureDates() {
+  const toDateString = offset => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + offset);
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  };
+  const journeyDateInput = document.getElementById('journeyDateInput');
+  journeyDateInput.min = toDateString(-3);
+  journeyDateInput.max = toDateString(2);
+  journeyDateInput.value = toDateString(0);
+}
+
+// Load Train Catalog
+async function loadTrainList() {
+  try {
+    const r = await fetch('./train-list.txt');
+    if (!r.ok) throw new Error('Train list file not reachable');
+    const text = await r.text();
+    trainList = (text.match(/"[^"\r\n]+"/g) || []).map(item => item.slice(1, -1));
+  } catch (err) {
+    trainListError = true;
+    console.warn('Unable to load train list:', err);
+  }
+}
+
+// Render Train Autocomplete
+function renderTrainDropdown() {
+  const input = document.getElementById('trainInput');
+  const dropdown = document.getElementById('trainDropdown');
+  const query = input.value.trim().toLowerCase();
+  dropdown.innerHTML = '';
+  
+  if (!query) {
+    dropdown.classList.remove('open');
+    return;
+  }
+  
+  if (trainListError) {
+    dropdown.innerHTML = '<div class="dropdown-message">Train catalog not loaded. Enter train number directly.</div>';
+    dropdown.classList.add('open');
+    return;
+  }
+  
+  if (!trainList.length) {
+    dropdown.innerHTML = '<div class="dropdown-message">Loading train catalog…</div>';
+    dropdown.classList.add('open');
+    return;
+  }
+  
+  const matches = trainList.filter(t => t.toLowerCase().includes(query)).slice(0, 35);
+  if (!matches.length) {
+    dropdown.innerHTML = '<div class="dropdown-message">No matching trains found.</div>';
+    dropdown.classList.add('open');
+    return;
+  }
+  
+  matches.forEach(trainStr => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dropdown-item';
+    
+    const parts = trainStr.split(' - ');
+    const tNum = parts[0] || '';
+    const tName = parts.slice(1).join(' - ') || trainStr;
+    
+    btn.innerHTML = `
+      <div class="dropdown-item-title">
+        <span style="background: #0f172a; color:#fff; padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 0.78rem;">${tNum}</span>
+        <span>${tName}</span>
+      </div>
+    `;
+    btn.onclick = () => selectTrain(trainStr);
+    dropdown.appendChild(btn);
   });
- }
- if(message){const item=document.createElement('div');item.className='train-options-message';item.textContent=message;trainOptions.appendChild(item);}
- trainOptions.classList.add('open');
- trainNo.setAttribute('aria-expanded','true');
+  dropdown.classList.add('open');
 }
 
-function closeTrainOptions(){
- trainOptions.classList.remove('open');
- trainNo.setAttribute('aria-expanded','false');
+// Select Train
+async function selectTrain(trainStr) {
+  const trainInput = document.getElementById('trainInput');
+  const trainDropdown = document.getElementById('trainDropdown');
+  const boardingInput = document.getElementById('boardingInput');
+  
+  trainInput.value = trainStr;
+  trainDropdown.classList.remove('open');
+  
+  const number = parseTrainNumber(trainStr);
+  if (!/^\d{5}$/.test(number)) return;
+  
+  boardingInput.value = '';
+  boardingInput.placeholder = 'Loading halts…';
+  boardingInput.disabled = true;
+  selectedBoardingCode = '';
+  
+  try {
+    const r = await fetch(`https://api.railradar.in/app/v1/trains/${number}?haltsOnly=true`);
+    if (!r.ok) throw new Error('Halts not found');
+    const data = await r.json();
+    
+    routeStations = (data.data?.route || []).filter(s => s.station?.code).map(s => ({
+      code: s.station.code,
+      name: s.station.name
+    }));
+    
+    routeStations.forEach(s => {
+      if (s.code && s.name) STATION_NAMES[s.code.toUpperCase()] = s.name;
+    });
+    
+    const halts = (data.data?.route || []).filter(s => s.isHalt && s.station?.code);
+    haltList = (halts.length ? halts : routeStations).map(s => ({
+      code: s.station.code,
+      name: s.station.name
+    }));
+    
+    boardingInput.disabled = false;
+    boardingInput.placeholder = 'Select boarding station (optional)';
+    populateFilterSelects();
+  } catch (err) {
+    console.warn('Halts API issue:', err);
+    boardingInput.disabled = false;
+    boardingInput.placeholder = 'Type boarding station code';
+  }
 }
 
-function setBoardingMessage(message){
- boardingStation.value='';
- boardingStation.placeholder=message;
- boardingStation.disabled=true;
- boardingOptions.innerHTML='';
- closeBoardingOptions();
- selectedBoardingCode='';
- [filterFrom,filterTo].forEach(select=>{select.innerHTML=`<option>${select===filterFrom?'Start station':'End station'}</option>`;select.disabled=true;});
- activeStatus='all';
- document.querySelectorAll('.filter-button').forEach(button=>button.classList.toggle('active',button.dataset.status==='all'));
-}
-
-async function selectTrain(train){
- trainNo.value=train;
- closeTrainOptions();
- const number=trainNumber(train);
- if(!/^\d{5}$/.test(number)) return;
- setBoardingMessage('Loading boarding stations…');
- try{
-  const r=await fetch(`https://api.railradar.in/app/v1/trains/${number}?haltsOnly=true`);
-  if(!r.ok) throw new Error('Station list could not be loaded');
-  const data=await r.json();
-  routeStations=(data.data?.route||[]).filter(stop=>stop.station?.code).map(stop=>({code:stop.station.code,name:stop.station.name}));
-  const halts=(data.data?.route||[]).filter(stop=>stop.isHalt&&stop.station?.code);
-  if(!halts.length) throw new Error('No halts found');
-  haltList=halts.map(stop=>({code:stop.station.code,name:stop.station.name}));
-  boardingStation.value='';
-  boardingStation.placeholder='Type boarding station';
-  boardingStation.disabled=false;
-  populateFilterStations();
- }catch(error){
-  setBoardingMessage('Boarding stations unavailable');
-  console.warn('Unable to load boarding stations.',error);
- }
-}
-
-function renderBoardingOptions(){
- const query=boardingStation.value.trim().toLowerCase();
- boardingOptions.innerHTML='';
- if(!query){closeBoardingOptions();return;}
- const matches=haltList.filter(stop=>`${stop.code} ${stop.name}`.toLowerCase().includes(query));
- if(!matches.length){
-  const message=document.createElement('div'); message.className='train-options-message'; message.textContent='No matching boarding stations found.'; boardingOptions.appendChild(message);
- }else matches.forEach(stop=>{
-  const option=document.createElement('button');
-  option.type='button'; option.className='train-option'; option.setAttribute('role','option'); option.textContent=`${stop.code} — ${stop.name}`;
-  option.onclick=()=>{selectedBoardingCode=stop.code; boardingStation.value=`${stop.code} — ${stop.name}`; closeBoardingOptions();};
-  boardingOptions.appendChild(option);
- });
- boardingOptions.classList.add('open');
- boardingStation.setAttribute('aria-expanded','true');
-}
-
-function closeBoardingOptions(){
- boardingOptions.classList.remove('open');
- boardingStation.setAttribute('aria-expanded','false');
-}
-
-function populateFilterStations(){
- [filterFrom,filterTo].forEach(select=>{
-  select.innerHTML='<option value="">'+(select===filterFrom?'Start station':'End station')+'</option>';
-  haltList.forEach(stop=>{
-   const option=document.createElement('option'); option.value=stop.code; option.textContent=`${stop.code} — ${stop.name}`; select.appendChild(option);
+// Render Boarding Station Autocomplete
+function renderBoardingDropdown() {
+  const boardingInput = document.getElementById('boardingInput');
+  const dropdown = document.getElementById('boardingDropdown');
+  const query = boardingInput.value.trim().toLowerCase();
+  dropdown.innerHTML = '';
+  
+  if (!query) {
+    dropdown.classList.remove('open');
+    return;
+  }
+  
+  const matches = haltList.filter(s => `${s.code} ${s.name}`.toLowerCase().includes(query));
+  if (!matches.length) {
+    dropdown.innerHTML = '<div class="dropdown-message">No matching halts found.</div>';
+    dropdown.classList.add('open');
+    return;
+  }
+  
+  matches.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dropdown-item';
+    btn.innerHTML = `
+      <div class="dropdown-item-title">
+        <span style="font-family: monospace; color: var(--primary); font-weight: 800;">${s.code}</span>
+        <span>${s.name}</span>
+      </div>
+    `;
+    btn.onclick = () => {
+      selectedBoardingCode = s.code;
+      boardingInput.value = `${s.name} (${s.code})`;
+      dropdown.classList.remove('open');
+    };
+    dropdown.appendChild(btn);
   });
-  select.disabled=false;
- });
+  dropdown.classList.add('open');
 }
 
-function segmentsForFilter(berth){
- const start=filterFrom.value, end=filterTo.value;
- if(!start&&!end) return berth.bsd;
- const codes=routeStations.map(stop=>stop.code);
- const startIndex=start ? codes.indexOf(start) : 0;
- const endIndex=end ? codes.indexOf(end) : codes.length-1;
- if(startIndex<0||endIndex<startIndex) return [];
- return berth.bsd.filter(segment=>{
-  const from=String(segment.from||segment.fromStation||segment.fromStationCode||'').trim();
-  const to=String(segment.to||segment.toStation||segment.toStationCode||'').trim();
-  const fromIndex=codes.indexOf(from), toIndex=codes.indexOf(to);
-  // A berth record applies to every route leg it overlaps. This clips the
-  // result to the chosen journey instead of requiring matching endpoints.
-  return fromIndex>=0&&toIndex>=0&&fromIndex<endIndex&&toIndex>startIndex;
- });
+// Populate Station Filters
+function populateFilterSelects() {
+  const filterFrom = document.getElementById('filterFromStation');
+  const filterTo = document.getElementById('filterToStation');
+  
+  filterFrom.innerHTML = '<option value="">Boarding: Entire Route</option>';
+  filterTo.innerHTML = '<option value="">Deboarding: Entire Route</option>';
+  
+  haltList.forEach(s => {
+    const optFrom = document.createElement('option');
+    optFrom.value = s.code;
+    optFrom.textContent = `${s.name} (${s.code})`;
+    filterFrom.appendChild(optFrom);
+
+    const optTo = document.createElement('option');
+    optTo.value = s.code;
+    optTo.textContent = `${s.name} (${s.code})`;
+    filterTo.appendChild(optTo);
+  });
 }
 
-function displaySegmentBounds(segment){
- const codes=routeStations.map(stop=>stop.code);
- const startIndex=filterFrom.value ? codes.indexOf(filterFrom.value) : 0;
- const endIndex=filterTo.value ? codes.indexOf(filterTo.value) : codes.length-1;
- const from=String(segment.from||segment.fromStation||segment.fromStationCode||'').trim();
- const to=String(segment.to||segment.toStation||segment.toStationCode||'').trim();
- const fromIndex=codes.indexOf(from), toIndex=codes.indexOf(to);
- return [codes[Math.max(fromIndex,startIndex)]||from,codes[Math.min(toIndex,endIndex)]||to];
+// Smart API Caller: Tries local proxy first, then direct IRCTC
+async function postChartApi(endpoint, payload) {
+  const isPort5500 = window.location.port === '5500';
+  const endpoints = [
+    `/api/${endpoint}`,
+    ...(isPort5500 ? [] : [
+      `http://127.0.0.1:5500/api/${endpoint}`,
+      `http://localhost:5500/api/${endpoint}`
+    ]),
+    `https://www.irctc.co.in/online-charts/api/${endpoint}`
+  ];
+
+  let lastError = null;
+  for (const url of endpoints) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.status === 404 && url.startsWith('/api/')) {
+          break; // Skip directly to fallback endpoint
+        }
+        if (res.status === 502 && attempt === 0) {
+          await new Promise(r => setTimeout(r, 600));
+          continue;
+        }
+        const data = await res.json().catch(() => null);
+        if (data) return data;
+      } catch (e) {
+        lastError = e;
+        if (attempt === 0) await new Promise(r => setTimeout(r, 400));
+      }
+    }
+  }
+  throw lastError || new Error('Fetch failed');
 }
 
-function visibleBerths(){
- return berthData.filter(berth=>{
-  const segments=segmentsForFilter(berth);
-  return segments.length&& (activeStatus==='all'||statusOf(berth,segments)===activeStatus);
- });
+// Main: Fetch Train Composition
+async function loadTrainComposition() {
+  const trainInput = document.getElementById('trainInput');
+  const journeyDateInput = document.getElementById('journeyDateInput');
+  const btn = document.getElementById('btnFetch');
+  const tNum = parseTrainNumber(trainInput.value);
+  
+  if (!tNum) {
+    showNotice('Please Enter Train Details', 'Enter a 5-digit train number or train name to check availability.', 'info');
+    return;
+  }
+  
+  // Extract boarding station if typed manually
+  const bInputVal = document.getElementById('boardingInput').value.trim();
+  if (!selectedBoardingCode && bInputVal) {
+    const codeMatch = bInputVal.match(/\(([A-Z0-9]+)\)$/) || bInputVal.match(/^([A-Z0-9]{2,5})/i);
+    if (codeMatch) {
+      selectedBoardingCode = codeMatch[1].toUpperCase();
+    } else {
+      const found = haltList.find(s => s.name.toLowerCase() === bInputVal.toLowerCase() || s.code.toLowerCase() === bInputVal.toLowerCase());
+      if (found) selectedBoardingCode = found.code;
+    }
+  }
+
+  // Clear previous data & show loading state immediately
+  clearPreviousUI();
+  document.getElementById('loadingState').style.display = 'block';
+  btn.classList.add('loading');
+  btn.innerHTML = '<span>Checking Charts…</span>';
+  
+  const payload = {
+    trainNo: tNum,
+    boardingStation: selectedBoardingCode || "",
+    jDate: journeyDateInput.value
+  };
+  
+  try {
+    const data = await postChartApi('trainComposition', payload);
+    document.getElementById('loadingState').style.display = 'none';
+    
+    if (!data) {
+      showNotice('Response Error', 'Could not read chart response from server. Please try again.', 'error');
+      return;
+    }
+    
+    if (data.error) {
+      trainMeta = null;
+      berthData = [];
+      const isUnprepared = data.error.toLowerCase().includes('not prepared');
+      showNotice(
+        isUnprepared ? 'Chart Not Prepared Yet' : 'IRCTC Notice',
+        isUnprepared ? 'The charting for this train has not taken place yet. Indian Railways normally prepares charts 4 hours prior to train departure.' : data.error,
+        isUnprepared ? 'warn' : 'info'
+      );
+      return;
+    }
+    
+    trainMeta = data;
+    renderTrainBanner(data);
+    renderCoachStrip(data.cdd || []);
+    
+    if (data.cdd && data.cdd.length > 0) {
+      const firstCoachEl = document.querySelector('.coach-chip');
+      loadCoachData(data.cdd[0], firstCoachEl);
+    }
+  } catch (err) {
+    console.error('Fetch error:', err);
+    document.getElementById('loadingState').style.display = 'none';
+    const isCloudOrLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost' || window.location.hostname.includes('vercel.app');
+    if (isCloudOrLocal) {
+      showNotice(
+        'IRCTC Server Protection Active',
+        'IRCTC’s official chart gateway restricts cloud datacenter IPs and direct localhost CORS. For 100% unrestricted live charts, run "python server.py" in your project folder and open http://localhost:5500 (or on your phone via WiFi, e.g. http://10.50.0.8:5500).',
+        'error'
+      );
+    } else {
+      showNotice(
+        'Unable to Reach Chart Server',
+        'Please verify your internet connection or train details. IRCTC may be temporarily busy.',
+        'error'
+      );
+    }
+  } finally {
+    btn.classList.remove('loading');
+    btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> Check Vacancy`;
+  }
 }
 
-function applyFilters(){
- renderStats();
- renderCoach();
+// Render Train Header Banner
+function renderTrainBanner(data) {
+  const banner = document.getElementById('trainBanner');
+  document.getElementById('bannerTrainNo').textContent = data.trainNo || '';
+  document.getElementById('bannerTrainName').textContent = data.trainName || 'Train';
+  
+  const fromName = getStationDisplayName(data.from);
+  const toName = getStationDisplayName(data.to);
+  document.getElementById('bannerFrom').textContent = fromName;
+  document.getElementById('bannerTo').textContent = toName;
+  
+  banner.style.display = 'block';
+  document.getElementById('coachSection').style.display = 'block';
+  document.getElementById('filterToolbar').style.display = 'block';
+  document.getElementById('statsSection').style.display = 'grid';
+  document.getElementById('emptyCoachMessage').style.display = 'none';
 }
 
-function configureJourneyDates(){
- const toInputDate=offset=>{
-  const date=new Date(); date.setHours(0,0,0,0); date.setDate(date.getDate()+offset);
-  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
- };
- journeyDate.min=toInputDate(-3);
- journeyDate.max=toInputDate(1);
- journeyDate.value=toInputDate(0);
+// Render Coach Selector
+function renderCoachStrip(coaches) {
+  const wrap = document.getElementById('coachListWrap');
+  wrap.innerHTML = '';
+  document.getElementById('coachCountBadge').textContent = `${coaches.length} Coaches`;
+  
+  coaches.forEach(c => {
+    const chip = document.createElement('div');
+    chip.className = 'coach-chip';
+    
+    const clsLower = (c.classCode || '').toLowerCase();
+    const classBadgeStyle = `class-${clsLower}` in { 'class-1a': 1, 'class-2a': 1, 'class-3a': 1, 'class-3e': 1, 'class-sl': 1, 'class-cc': 1, 'class-2s': 1 }
+      ? `class-${clsLower}` : 'class-other';
+      
+    const vacantCount = Number(c.vacantBerths) || 0;
+    
+    chip.innerHTML = `
+      <div class="coach-chip-top">
+        <span class="coach-name">${c.coachName}</span>
+        <span class="coach-class ${classBadgeStyle}">${c.classCode}</span>
+      </div>
+      <div class="coach-vacant ${vacantCount > 0 ? 'vacant-has' : 'vacant-none'}">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>${vacantCount} Vacant</span>
+      </div>
+    `;
+    chip.onclick = () => loadCoachData(c, chip);
+    wrap.appendChild(chip);
+  });
 }
 
-function statusOf(b,segments=b.bsd){
- let o=segments.filter(x=>x.occupancy).length;
- if(o===0) return 'free';
- if(o===segments.length) return 'occupied';
- return 'partial';
+// Load Specific Coach Composition
+async function loadCoachData(coachObj, chipEl) {
+  document.querySelectorAll('.coach-chip').forEach(el => el.classList.remove('selected'));
+  if (chipEl) chipEl.classList.add('selected');
+  currentSelectedCoachName = coachObj.coachName || '';
+  
+  const journeyDateInput = document.getElementById('journeyDateInput');
+  const payload = {
+    boardingStation: selectedBoardingCode || "",
+    cls: coachObj.classCode,
+    coach: coachObj.coachName,
+    jDate: journeyDateInput.value,
+    remoteStation: trainMeta.remote || "",
+    trainNo: parseTrainNumber(trainMeta.trainNo),
+    trainSourceStation: trainMeta.from
+  };
+  
+  const coachArea = document.getElementById('coachArea');
+  coachArea.innerHTML = `
+    <div style="text-align: center; padding: 2.5rem 1rem; background: #fff; border-radius: 16px; border: 1px solid var(--border);">
+      <svg class="spinner-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+      </svg>
+      <div style="margin-top: 0.6rem; font-weight: 700; color: var(--text-muted); font-size: 0.88rem;">Loading Coach ${coachObj.coachName} Layout…</div>
+    </div>
+  `;
+  
+  try {
+    const data = await postChartApi('coachComposition', payload);
+    berthData = data.bdd || [];
+    currentSelectedBerthNo = null;
+    
+    updateStatsAndRender();
+  } catch (err) {
+    console.error('Coach load error:', err);
+    coachArea.innerHTML = '<div style="text-align: center; padding: 2rem; color: #dc2626; background: #fff; border-radius: 16px;">Failed to load coach layout.</div>';
+  }
 }
 
-async function loadTrain(){
- const payload={
-  trainNo:trainNumber(trainNo.value),
-  boardingStation:selectedBoardingCode,
-  jDate:journeyDate.value
- };
- const r=await fetch('https://www.irctc.co.in/online-charts/api/trainComposition',{
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify(payload)
- });
- const data=await r.json();
- if(data.error){
-  trainMeta=null;
-  berthData=[];
-  trainInfo.textContent=data.error==='Chart not prepared' ? 'Chart not prepared for this train and journey date.' : data.error;
-  coachList.innerHTML='';
-  coachArea.innerHTML='';
-  total.innerText=free.innerText=occ.innerText=partial.innerText='0';
-  return;
- }
- trainMeta=data;
-
- trainInfo.innerHTML=`🚂 ${data.trainNo} - ${data.trainName} (${data.from} → ${data.to})`;
-
- coachList.innerHTML='';
- data.cdd.forEach(c=>{
-   const d=document.createElement('div');
-   d.className='coach-chip';
-   d.innerHTML=`<b>${c.coachName}</b><br>${c.classCode}<br>Vacant: ${c.vacantBerths}`;
-   d.onclick=()=>loadCoach(c,d);
-   coachList.appendChild(d);
- });
+// Segment filtering
+function segmentsForFilter(berth) {
+  const start = document.getElementById('filterFromStation').value;
+  const end = document.getElementById('filterToStation').value;
+  
+  if (!start && !end) return berth.bsd || [];
+  
+  const codes = routeStations.map(s => s.code);
+  const startIndex = start ? codes.indexOf(start) : 0;
+  const endIndex = end ? codes.indexOf(end) : codes.length - 1;
+  
+  if (startIndex < 0 || endIndex < startIndex) return [];
+  
+  return (berth.bsd || []).filter(segment => {
+    const from = String(segment.from || segment.fromStation || segment.fromStationCode || '').trim();
+    const to = String(segment.to || segment.toStation || segment.toStationCode || '').trim();
+    const fromIndex = codes.indexOf(from);
+    const toIndex = codes.indexOf(to);
+    return fromIndex >= 0 && toIndex >= 0 && fromIndex < endIndex && toIndex > startIndex;
+  });
 }
 
-async function loadCoach(c,el){
- document.querySelectorAll('.coach-chip').forEach(x=>x.classList.remove('selected'));
- el.classList.add('selected');
-
- const payload={
-   boardingStation:selectedBoardingCode,
-   cls:c.classCode,
-   coach:c.coachName,
-   jDate:journeyDate.value,
-   remoteStation:trainMeta.remote,
-   trainNo:trainNumber(trainNo.value),
-   trainSourceStation:trainMeta.from
- };
-
- const r=await fetch('https://www.irctc.co.in/online-charts/api/coachComposition',{
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify(payload)
- });
- const data=await r.json();
- berthData=data.bdd||[];
- renderStats();
- renderCoach();
+function getBerthStatus(berth, segments = berth.bsd || []) {
+  if (!segments || !segments.length) return 'occupied';
+  const occCount = segments.filter(s => s.occupancy).length;
+  if (occCount === 0) return 'free';
+  if (occCount === segments.length) return 'occupied';
+  return 'partial';
 }
 
-function renderStats(){
- let f=0,o=0,p=0;
- visibleBerths().forEach(b=>{
-   let s=statusOf(b,segmentsForFilter(b));
-   if(s==='free')f++; else if(s==='occupied')o++; else p++;
- });
- total.innerText=visibleBerths().length;
- free.innerText=f; occ.innerText=o; partial.innerText=p;
+function getVisibleBerths() {
+  return berthData.filter(b => {
+    const segs = segmentsForFilter(b);
+    if (!segs.length) return false;
+    if (activeStatus === 'all') return true;
+    return getBerthStatus(b, segs) === activeStatus;
+  });
 }
 
-function renderCoach(){
- const bays={};
- visibleBerths().forEach(b=>{
-   let k=b.cabinCoupeNameNo||'NA';
-   (bays[k]=bays[k]||[]).push(b);
- });
- coachArea.innerHTML='';
- Object.keys(bays).forEach(k=>{
-   const div=document.createElement('div');
-   div.className='bay';
-   let h=`<h3>Bay ${k}</h3><div class="berths">`;
-   bays[k].forEach(b=>{
-      h+=`<button class="berth ${statusOf(b,segmentsForFilter(b))}" onclick="showBerth(${b.berthNo})">${b.berthNo}<br>${b.berthCode}</button>`;
-   });
-   h+='</div>';
-   div.innerHTML=h;
-   coachArea.appendChild(div);
- });
+function updateStatsAndRender() {
+  const visible = getVisibleBerths();
+  let totalInCoach = 0, f = 0, o = 0, p = 0;
+  
+  berthData.forEach(b => {
+    const segs = segmentsForFilter(b);
+    if (segs.length > 0) {
+      totalInCoach++;
+      const st = getBerthStatus(b, segs);
+      if (st === 'free') f++;
+      else if (st === 'occupied') o++;
+      else p++;
+    }
+  });
+  
+  document.getElementById('statTotal').textContent = totalInCoach;
+  document.getElementById('statFree').textContent = f;
+  document.getElementById('statPartial').textContent = p;
+  document.getElementById('statOcc').textContent = o;
+
+  // Update status pill counter badges
+  const pillAll = document.querySelector('.status-pill[data-status="all"]');
+  const pillFree = document.querySelector('.status-pill[data-status="free"]');
+  const pillPartial = document.querySelector('.status-pill[data-status="partial"]');
+  const pillOcc = document.querySelector('.status-pill[data-status="occupied"]');
+
+  if (pillAll) pillAll.innerHTML = `All <span class="pill-counter">${totalInCoach}</span>`;
+  if (pillFree) pillFree.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--free-solid); flex-shrink: 0;"></span> Vacant <span class="pill-counter">${f}</span>`;
+  if (pillPartial) pillPartial.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: var(--part-solid); flex-shrink: 0;"></span> Partial <span class="pill-counter">${p}</span>`;
+  if (pillOcc) pillOcc.innerHTML = `<span style="width: 6px; height: 6px; border-radius: 50%; background: #94a3b8; flex-shrink: 0;"></span> Occupied <span class="pill-counter">${o}</span>`;
+  
+  renderCoachVisualizer();
 }
 
-function showBerth(no){
- const b=berthData.find(x=>x.berthNo==no);
- let h=`<h2>Berth ${b.berthNo}</h2><p>Type: ${b.berthCode}</p>`;
- segmentsForFilter(b).forEach(s=>{
-  const [from,to]=displaySegmentBounds(s);
-  h+=`<div class="segment"><b>${from} → ${to}</b><br>Status: ${s.occupancy?'Occupied':'Available'}<br>Quota: ${s.quota}</div>`;
- });
- details.innerHTML=h;
- if(window.matchMedia('(max-width: 900px)').matches){
-   modalDetails.innerHTML=h;
-   berthModal.classList.add('open');
-   berthModal.setAttribute('aria-hidden','false');
-   document.body.style.overflow='hidden';
- }
+// Navigate between coaches with < and > buttons
+function prevCoach() {
+  const coaches = trainMeta?.cdd || [];
+  const idx = coaches.findIndex(c => c.coachName === currentSelectedCoachName);
+  if (idx > 0) {
+    const prevChip = document.querySelectorAll('.coach-chip')[idx - 1];
+    loadCoachData(coaches[idx - 1], prevChip);
+  }
 }
 
-function closeBerthModal(){
- berthModal.classList.remove('open');
- berthModal.setAttribute('aria-hidden','true');
- document.body.style.overflow='';
+function nextCoach() {
+  const coaches = trainMeta?.cdd || [];
+  const idx = coaches.findIndex(c => c.coachName === currentSelectedCoachName);
+  if (idx >= 0 && idx < coaches.length - 1) {
+    const nextChip = document.querySelectorAll('.coach-chip')[idx + 1];
+    loadCoachData(coaches[idx + 1], nextChip);
+  }
 }
 
-berthModal.addEventListener('click',e=>{if(e.target===berthModal)closeBerthModal()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBerthModal()});
-trainNo.addEventListener('input',renderTrainOptions);
-trainNo.addEventListener('input',()=>setBoardingMessage('Select a train first'));
-boardingStation.addEventListener('input',()=>{selectedBoardingCode='';renderBoardingOptions()});
-filterFrom.addEventListener('change',applyFilters);
-filterTo.addEventListener('change',applyFilters);
-document.querySelectorAll('.filter-button').forEach(button=>button.addEventListener('click',()=>{
- activeStatus=button.dataset.status;
- document.querySelectorAll('.filter-button').forEach(item=>item.classList.toggle('active',item===button));
- applyFilters();
-}));
-document.addEventListener('click',e=>{
- if(!e.target.closest('.train-picker'))closeTrainOptions();
- if(!e.target.closest('.station-picker'))closeBoardingOptions();
+// Render Coach Layout Matching the Clean Minimalist Reference Image
+function renderCoachVisualizer() {
+  const coachArea = document.getElementById('coachArea');
+  coachArea.innerHTML = '';
+  
+  const visible = getVisibleBerths();
+  if (!visible.length) {
+    coachArea.innerHTML = '<div style="text-align: center; padding: 2.5rem 1rem; color: var(--text-muted); background: #fff; border-radius: 16px; border: 1.5px solid var(--border);">No berths match the current filter selection.</div>';
+    return;
+  }
+  
+  const visibleSet = new Set(visible.map(b => b.berthNo));
+  const currentClass = (trainMeta?.cdd?.find(c => c.coachName === currentSelectedCoachName)?.classCode || '').toUpperCase();
+  const isChairCar = ['CC', '2S', 'EC', 'EA', 'EV', 'EXE', 'VS'].includes(currentClass);
+
+  const coaches = trainMeta?.cdd || [];
+  const coachIdx = coaches.findIndex(c => c.coachName === currentSelectedCoachName);
+  const prevDisabled = coachIdx <= 0;
+  const nextDisabled = coachIdx < 0 || coachIdx >= coaches.length - 1;
+
+  // Counts for the summary line
+  let f = 0, p = 0, o = 0;
+  berthData.forEach(b => {
+    const segs = segmentsForFilter(b);
+    if (segs.length > 0) {
+      const st = getBerthStatus(b, segs);
+      if (st === 'free') f++;
+      else if (st === 'partial') p++;
+      else o++;
+    }
+  });
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'coach-schematic-wrapper';
+
+  // 1. Coach Switcher Navigation (< Coach B3 3A >)
+  const navDiv = document.createElement('div');
+  navDiv.className = 'schematic-coach-nav';
+  navDiv.innerHTML = `
+    <button class="schematic-nav-btn" onclick="prevCoach()" ${prevDisabled ? 'disabled' : ''} aria-label="Previous Coach">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="schematic-coach-title-group">
+      <span class="schematic-coach-title">Coach ${currentSelectedCoachName}</span>
+      <span class="schematic-coach-class">${currentClass}</span>
+    </div>
+    <button class="schematic-nav-btn" onclick="nextCoach()" ${nextDisabled ? 'disabled' : ''} aria-label="Next Coach">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  `;
+  wrapper.appendChild(navDiv);
+
+  // 2. Summary line (41 vacant • 30 partly • 1 booked)
+  const summaryDiv = document.createElement('div');
+  summaryDiv.className = 'schematic-summary-line';
+  summaryDiv.innerHTML = `
+    <span class="summary-vacant">${f} vacant</span>
+    <span class="summary-dot">•</span>
+    <span class="summary-partly">${p} partly</span>
+    <span class="summary-dot">•</span>
+    <span class="summary-booked">${o} booked</span>
+  `;
+  wrapper.appendChild(summaryDiv);
+
+  // 3. Carriage Outer Container
+  const carriageDiv = document.createElement('div');
+  carriageDiv.className = 'coach-schematic-carriage';
+
+  carriageDiv.innerHTML = `
+    <div class="carriage-end-marker">DOOR • TOILET</div>
+    <div id="schematicBaysContainer" class="schematic-bays-list"></div>
+    <div class="carriage-end-marker bottom">DOOR • TOILET</div>
+  `;
+  wrapper.appendChild(carriageDiv);
+  coachArea.appendChild(wrapper);
+
+  const baysContainer = carriageDiv.querySelector('#schematicBaysContainer');
+
+  if (isChairCar) {
+    // ----------------------------------------
+    // CHAIR CAR LAYOUT (3 + Aisle + 2)
+    // ----------------------------------------
+    for (let i = 0; i < berthData.length; i += 5) {
+      const rowBerths = berthData.slice(i, i + 5);
+      const hasVisibleInRow = rowBerths.some(b => visibleSet.has(b.berthNo));
+      if (!hasVisibleInRow) continue;
+
+      const rowIdx = Math.floor(i / 5) + 1;
+      const bayDiv = document.createElement('div');
+      bayDiv.className = 'schematic-bay';
+
+      const leftTriple = rowBerths.slice(0, 3);
+      const rightDouble = rowBerths.slice(3, 5);
+
+      bayDiv.innerHTML = `
+        <div class="schematic-bay-label">ROW ${rowIdx}</div>
+        <div class="schematic-row">
+          <div class="schematic-main-group">
+            ${leftTriple.map(b => renderSchematicPill(b, visibleSet.has(b.berthNo), currentClass)).join('')}
+          </div>
+          <div class="schematic-aisle-gap"></div>
+          <div class="schematic-side-group">
+            ${rightDouble.map(b => renderSchematicPill(b, visibleSet.has(b.berthNo), currentClass)).join('')}
+          </div>
+        </div>
+      `;
+      baysContainer.appendChild(bayDiv);
+    }
+    return;
+  }
+
+  // ----------------------------------------------------
+  // SLEEPER & AC BAYS LAYOUT (Matching Reference Image)
+  // ----------------------------------------------------
+  const bays = {};
+  berthData.forEach(b => {
+    const k = b.cabinCoupeNameNo || '1';
+    (bays[k] = bays[k] || []).push(b);
+  });
+
+  Object.keys(bays).forEach(bayKey => {
+    const bayBerths = bays[bayKey];
+    const hasVisibleInBay = bayBerths.some(b => visibleSet.has(b.berthNo));
+    if (!hasVisibleInBay) return;
+
+    const bayDiv = document.createElement('div');
+    bayDiv.className = 'schematic-bay';
+
+    // Separate main berths vs side berths
+    const sideBerths = [];
+    const mainBerths = [];
+
+    bayBerths.forEach(b => {
+      const info = getBerthDetails(b, currentClass);
+      if (info.isSide) {
+        sideBerths.push(b);
+      } else {
+        mainBerths.push(b);
+      }
+    });
+
+    // Sort side berths: Lower (R) on top row, Upper (P) on second row (matching image)
+    sideBerths.sort((a, b) => {
+      const infoA = getBerthDetails(a, currentClass);
+      const infoB = getBerthDetails(b, currentClass);
+      return infoA.rank - infoB.rank;
+    });
+
+    // Split main berths into Bench Row 1 and Bench Row 2
+    const half = Math.ceil(mainBerths.length / 2);
+    const row1Main = mainBerths.slice(0, half);
+    const row2Main = mainBerths.slice(half);
+
+    // Sort each bench from Lower to Upper (L -> M -> U) matching reference image
+    row1Main.sort((a, b) => {
+      const infoA = getBerthDetails(a, currentClass);
+      const infoB = getBerthDetails(b, currentClass);
+      return infoA.rank - infoB.rank;
+    });
+
+    row2Main.sort((a, b) => {
+      const infoA = getBerthDetails(a, currentClass);
+      const infoB = getBerthDetails(b, currentClass);
+      return infoA.rank - infoB.rank;
+    });
+
+    const sideRow1 = sideBerths[0] ? [sideBerths[0]] : [];
+    const sideRow2 = sideBerths[1] ? [sideBerths[1]] : [];
+
+    bayDiv.innerHTML = `
+      <!-- Row 1: [L] [M] [U] --- gap --- [R] -->
+      <div class="schematic-row">
+        <div class="schematic-main-group">
+          ${row1Main.map(b => renderSchematicPill(b, visibleSet.has(b.berthNo), currentClass)).join('')}
+        </div>
+        <div class="schematic-aisle-gap"></div>
+        <div class="schematic-side-group">
+          ${sideRow1.map(b => renderSchematicPill(b, visibleSet.has(b.berthNo), currentClass)).join('')}
+        </div>
+      </div>
+
+      <!-- Bay Label -->
+      <div class="schematic-bay-label">BAY ${bayKey}</div>
+
+      <!-- Row 2: [L] [M] [U] --- gap --- [P] -->
+      <div class="schematic-row">
+        <div class="schematic-main-group">
+          ${row2Main.map(b => renderSchematicPill(b, visibleSet.has(b.berthNo), currentClass)).join('')}
+        </div>
+        <div class="schematic-aisle-gap"></div>
+        <div class="schematic-side-group">
+          ${sideRow2.map(b => renderSchematicPill(b, visibleSet.has(b.berthNo), currentClass)).join('')}
+        </div>
+      </div>
+    `;
+
+    baysContainer.appendChild(bayDiv);
+  });
+}
+
+// Generate Minimalist Pill HTML (Matching Reference Image)
+function renderSchematicPill(b, isVisibleUnderFilter, classCode = '') {
+  const segs = segmentsForFilter(b);
+  const status = getBerthStatus(b, segs);
+  const info = getBerthDetails(b, classCode);
+  
+  const statusClass = status === 'free' ? 'pill-vacant' : (status === 'partial' ? 'pill-partly' : 'pill-booked');
+  const isSelected = currentSelectedBerthNo === b.berthNo ? 'pill-selected' : '';
+  const filterClass = isVisibleUnderFilter ? '' : 'filter-dimmed';
+  
+  // Use raw single-letter code from IRCTC (L, M, U, R, P, Q, W, T) or short code
+  const codeText = b.berthCode ? String(b.berthCode).trim().toUpperCase() : info.short;
+
+  return `
+    <div class="schematic-pill ${statusClass} ${isSelected} ${filterClass}"
+         onclick="onSelectBerth(${b.berthNo})"
+         title="Berth #${b.berthNo} - ${info.name}">
+      <span class="pill-number">${b.berthNo}</span>
+      <span class="pill-code">${codeText}</span>
+    </div>
+  `;
+}
+
+// Berth Click Event Handler
+function onSelectBerth(berthNo) {
+  currentSelectedBerthNo = berthNo;
+  
+  document.querySelectorAll('.schematic-pill').forEach(el => el.classList.remove('pill-selected'));
+  document.querySelectorAll('.schematic-pill').forEach(c => {
+    const numEl = c.querySelector('.pill-number');
+    if (numEl && numEl.textContent == berthNo) {
+      c.classList.add('pill-selected');
+    }
+  });
+  
+  const berth = berthData.find(x => x.berthNo == berthNo);
+  if (!berth) return;
+  
+  const detailsHTML = buildBerthDetailsHTML(berth);
+  
+  // Desktop Sidebar
+  document.getElementById('detailsSidebar').innerHTML = detailsHTML;
+  
+  // Mobile Modal Drawer
+  if (window.innerWidth <= 1024) {
+    document.getElementById('modalDetailsContent').innerHTML = detailsHTML;
+    const modal = document.getElementById('berthModal');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+// Build Rich Details View with Full Station Name + Station Code
+function buildBerthDetailsHTML(berth) {
+  const currentClass = (trainMeta?.cdd?.find(c => c.coachName === currentSelectedCoachName)?.classCode || '').toUpperCase();
+  const info = getBerthDetails(berth, currentClass);
+  const iconSvg = BERTH_ICONS[info.icon] || BERTH_ICONS[info.short] || BERTH_ICONS["DEFAULT"];
+  const segs = segmentsForFilter(berth);
+  
+  let html = `
+    <div class="detail-card">
+      <div class="detail-header-card">
+        <div class="detail-header-top">
+          <span class="detail-coach-badge">COACH ${currentSelectedCoachName || berth.coachName || ''}</span>
+          <span style="color: #cbd5e1;">${iconSvg}</span>
+        </div>
+        <div class="detail-berth-number">Berth #${berth.berthNo}</div>
+        <div class="detail-berth-type">${info.name} (${info.short})</div>
+        <div style="font-size: 0.72rem; color: #94a3b8; margin-top: 3px;">${info.tier} • Bay ${berth.cabinCoupeNameNo || '1'}</div>
+      </div>
+
+      <div class="detail-section-title">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Journey Leg Breakdown (${segs.length} Segments)</span>
+      </div>
+
+      <div class="journey-timeline">
+  `;
+  
+  if (!segs.length) {
+    html += '<div style="padding: 1rem; color: var(--text-muted); font-size: 0.82rem;">No route segments available for current station filter.</div>';
+  } else {
+    segs.forEach(seg => {
+      const fromCode = String(seg.from || seg.fromStation || seg.fromStationCode || '').trim();
+      const toCode = String(seg.to || seg.toStation || seg.toStationCode || '').trim();
+      
+      const fromFullDisplay = getStationDisplayName(fromCode);
+      const toFullDisplay = getStationDisplayName(toCode);
+      const isOccupied = !!seg.occupancy;
+      const quotaName = QUOTA_NAMES[seg.quota] || `Quota: ${seg.quota || 'General'}`;
+      
+      html += `
+        <div class="segment-card ${isOccupied ? 'seg-occupied' : 'seg-vacant'}">
+          <div class="segment-stations">
+            <div class="station-node">
+              <span class="station-bullet bullet-origin"></span>
+              <div class="station-details">
+                <span class="station-fullname">${fromFullDisplay}</span>
+              </div>
+            </div>
+            <div class="segment-connector"></div>
+            <div class="station-node">
+              <span class="station-bullet bullet-dest"></span>
+              <div class="station-details">
+                <span class="station-fullname">${toFullDisplay}</span>
+              </div>
+            </div>
+          </div>
+          <div class="segment-meta">
+            <span class="quota-tag">${quotaName}</span>
+            <span class="segment-status-badge ${isOccupied ? 'badge-seg-occ' : 'badge-seg-free'}">
+              ${isOccupied ? 'Booked' : 'Available'}
+            </span>
+          </div>
+        </div>
+      `;
+    });
+  }
+  
+  html += `
+      </div>
+    </div>
+  `;
+  
+  return html;
+}
+
+// Modal Close Handlers
+function closeBerthModal() {
+  const modal = document.getElementById('berthModal');
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('berthModal').addEventListener('click', e => {
+  if (e.target.id === 'berthModal') closeBerthModal();
 });
-configureJourneyDates();
-loadTrainOptions();
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeBerthModal();
+});
+
+// Event Listeners
+document.getElementById('trainInput').addEventListener('input', renderTrainDropdown);
+document.getElementById('trainInput').addEventListener('focus', renderTrainDropdown);
+
+document.getElementById('boardingInput').addEventListener('input', renderBoardingDropdown);
+document.getElementById('boardingInput').addEventListener('focus', renderBoardingDropdown);
+
+document.getElementById('filterFromStation').addEventListener('change', updateStatsAndRender);
+document.getElementById('filterToStation').addEventListener('change', updateStatsAndRender);
+
+// Status filter pill click listeners
+document.querySelectorAll('.status-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.status-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeStatus = btn.dataset.status;
+    updateStatsAndRender();
+  });
+});
+
+// Close dropdowns on outside click
+document.addEventListener('click', e => {
+  if (!e.target.closest('#trainInput') && !e.target.closest('#trainDropdown')) {
+    document.getElementById('trainDropdown').classList.remove('open');
+  }
+  if (!e.target.closest('#boardingInput') && !e.target.closest('#boardingDropdown')) {
+    document.getElementById('boardingDropdown').classList.remove('open');
+  }
+});
+
+// Initialize on page load
+configureDates();
+loadTrainList();
 </script>
 </body>
 </html>

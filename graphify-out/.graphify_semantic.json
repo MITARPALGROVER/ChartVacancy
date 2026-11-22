@@ -1,0 +1,140 @@
+{
+  "nodes": [
+    {
+      "id": "index_html_train_picker",
+      "label": "Train Picker UI & Autosuggest",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L19-L22",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_boarding_picker",
+      "label": "Boarding Station Picker",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L23-L26",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_filters",
+      "label": "Station & Berth Status Filters",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L34-L41",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_coach_layout",
+      "label": "Coach & Bay Visualizer",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L307-L325",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_irctc_api",
+      "label": "IRCTC Online Charts API Client",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L240-L295",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "index_html_railradar_api",
+      "label": "RailRadar Halts & Route API",
+      "file_type": "concept",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L134-L140",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "train_list_dataset",
+      "label": "Indian Railways Train Catalog",
+      "file_type": "document",
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\train-list.txt",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "index_html_train_picker",
+      "target": "train_list_dataset",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L70-L83",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_train_picker",
+      "target": "index_html_railradar_api",
+      "relation": "calls",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L134",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_boarding_picker",
+      "target": "index_html_railradar_api",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L138-L144",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_coach_layout",
+      "target": "index_html_irctc_api",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L292-L295",
+      "weight": 1.0
+    },
+    {
+      "source": "index_html_filters",
+      "target": "index_html_coach_layout",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html",
+      "source_location": "L210-L220",
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 1200,
+  "output_tokens": 400,
+  "coverage": {
+    "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\index.html": 369,
+    "C:\\Users\\mitar\\Desktop\\Projects\\Train Vacancy\\train-list.txt": 1
+  }
+}

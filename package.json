@@ -1,0 +1,10 @@
+{
+  "name": "rail-vacancy",
+  "version": "1.0.0",
+  "description": "IRCTC Coach & Berth Vacancy Dashboard",
+  "private": true,
+  "scripts": {
+    "start": "python server.py",
+    "dev": "vercel dev"
+  }
+}
