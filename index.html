@@ -1862,43 +1862,27 @@ function populateFilterSelects() {
   });
 }
 
-// Smart API Caller: Tries local proxy first, then direct IRCTC
+// Direct IRCTC Chart API Caller (no middleware / proxy controller)
 async function postChartApi(endpoint, payload) {
-  const isPort5500 = window.location.port === '5500';
-  const endpoints = [
-    `/api/${endpoint}`,
-    ...(isPort5500 ? [] : [
-      `http://127.0.0.1:5500/api/${endpoint}`,
-      `http://localhost:5500/api/${endpoint}`
-    ]),
-    `https://www.irctc.co.in/online-charts/api/${endpoint}`
-  ];
+  const url = `https://www.irctc.co.in/online-charts/api/${endpoint}`;
 
-  let lastError = null;
-  for (const url of endpoints) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (res.status === 404 && url.startsWith('/api/')) {
-          break; // Skip directly to fallback endpoint
-        }
-        if (res.status === 502 && attempt === 0) {
-          await new Promise(r => setTimeout(r, 600));
-          continue;
-        }
-        const data = await res.json().catch(() => null);
-        if (data) return data;
-      } catch (e) {
-        lastError = e;
-        if (attempt === 0) await new Promise(r => setTimeout(r, 400));
-      }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.status >= 502 && res.status <= 504 && attempt === 0) {
+      await new Promise(r => setTimeout(r, 600));
+      continue;
     }
+
+    const data = await res.json().catch(() => null);
+    if (data) return data;
+
+    throw new Error(`HTTP ${res.status}`);
   }
-  throw lastError || new Error('Fetch failed');
 }
 
 // Main: Fetch Train Composition
@@ -1969,20 +1953,14 @@ async function loadTrainComposition() {
   } catch (err) {
     console.error('Fetch error:', err);
     document.getElementById('loadingState').style.display = 'none';
-    const isCloudOrLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost' || window.location.hostname.includes('vercel.app');
-    if (isCloudOrLocal) {
-      showNotice(
-        'IRCTC Server Protection Active',
-        'IRCTC’s official chart gateway restricts cloud datacenter IPs and direct localhost CORS. For 100% unrestricted live charts, run "python server.py" in your project folder and open http://localhost:5500 (or on your phone via WiFi, e.g. http://10.50.0.8:5500).',
-        'error'
-      );
-    } else {
-      showNotice(
-        'Unable to Reach Chart Server',
-        'Please verify your internet connection or train details. IRCTC may be temporarily busy.',
-        'error'
-      );
-    }
+    const isHttpErr = err && typeof err.message === 'string' && err.message.startsWith('HTTP ');
+    showNotice(
+      isHttpErr ? `IRCTC Error (${err.message})` : 'Direct Request Blocked or Failed',
+      isHttpErr
+        ? 'IRCTC returned a non-JSON error response. Please try again in a moment.'
+        : 'Browser blocked or failed the direct request to irctc.co.in (CORS policy or network error).',
+      'error'
+    );
   } finally {
     btn.classList.remove('loading');
     btn.innerHTML = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg> Check Vacancy`;
